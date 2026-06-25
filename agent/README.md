@@ -1,21 +1,20 @@
-# Voice Agent (explicit dispatch)
+# LiveKit Agent Worker
 
-This worker registers with `agent_name="voice-assistant"`, which means
-LiveKit will **not** auto-join it to every room. It only joins a room when
-the token server creates an explicit dispatch for it — i.e. when someone
-clicks **"Invite AI agent"** in the React app.
+This worker joins a room only when the server explicitly dispatches it.
+The agent will remain silent unless the configured trigger word is spoken.
 
 ## Setup
 
 ```bash
 cd agent
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python agent.py download-files     # downloads Silero VAD weights
 cp .env.example .env.local
-# fill in GROQ_API_KEY and the LIVEKIT_* values (must match server/.env)
 ```
+
+Edit `.env.local` to match one of the agent profiles in
+[`server/src/agents.js`](../server/src/agents.js).
 
 ## Run
 
@@ -23,30 +22,22 @@ cp .env.example .env.local
 python agent.py dev
 ```
 
-The worker connects to your LiveKit server and waits idle — it won't appear
-in any room until dispatched.
+## Trigger-word behavior
 
-## Verifying explicit dispatch is working
+- The worker listens to final transcripts only.
+- If the transcript does not contain the configured `TRIGGER_WORD`, the agent stays silent.
+- If the transcript contains the trigger word, the agent removes the trigger
+  word from the prompt and responds briefly.
+- If only the trigger word was spoken, the agent asks what the user needs.
 
-1. Start the worker (`python agent.py dev`) and leave it running.
-2. Join a room from the React client.
-3. Click **"Invite AI agent"**.
-4. Watch the worker logs — you should see a new job picked up and
-   `Agent joining room: <room-name>` logged, and the agent's tile should
-   appear in the participant grid a few seconds later.
+## Multiple agents
 
-If you instead want the agent to auto-join as soon as the first participant
-connects (no button needed), that's done differently — via a
-`RoomConfiguration` with an agent dispatch attached to the access token
-itself, rather than `agent_name` + a separate dispatch call. Removing
-`agent_name` from `WorkerOptions` would also restore old-style auto-dispatch,
-but then the room/server side has no control over when it joins.
+To run more than one agent profile, start one worker process per profile with
+matching `AGENT_NAME`, `AGENT_LABEL`, and `TRIGGER_WORD` values.
 
-## CLI alternative to the "Invite AI agent" button
-
-You can also trigger a dispatch directly with the LiveKit CLI, useful for
-debugging without the UI:
+For example:
 
 ```bash
-lk dispatch create --agent-name voice-assistant --room <room-name>
+AGENT_NAME=meeting-scribe AGENT_LABEL="Meeting Scribe" TRIGGER_WORD=scribe python agent.py dev
+AGENT_NAME=briefing-coach AGENT_LABEL="Briefing Coach" TRIGGER_WORD=coach python agent.py dev
 ```
