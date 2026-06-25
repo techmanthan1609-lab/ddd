@@ -1,0 +1,4 @@
+livekit-agents[silero,turn-detector]~=1.0
+livekit-plugins-groq~=1.0
+python-dotenv~=1.0
+livekit-agents[deepgram]

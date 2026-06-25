@@ -1,0 +1,267 @@
+.livekit-room-root {
+  height: 100%;
+}
+
+.room-layout {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0f1115;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+
+.room-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #1f2330;
+  background: #14161e;
+}
+
+.room-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.room-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4caf6e;
+  flex-shrink: 0;
+}
+.room-status-dot[data-state='connecting'] { background: #e0a82e; }
+.room-status-dot[data-state='disconnected'] { background: #e05656; }
+
+.room-name {
+  font-weight: 600;
+  color: #f4f5f8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-state {
+  font-size: 12px;
+  color: #6e7286;
+  text-transform: capitalize;
+}
+
+.btn-leave {
+  background: #2a1e24;
+  color: #ff8a9b;
+  border: 1px solid #3a2530;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-leave:hover {
+  background: #3a232b;
+}
+
+/* ── Agent invite control (Step 3) ───────────────────────────────────── */
+
+.agent-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-invite-agent {
+  background: #1d2436;
+  border: 1px solid #303a52;
+  color: #c7d0f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-invite-agent:hover:not(:disabled) {
+  background: #26304a;
+}
+
+.btn-invite-agent:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.agent-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.agent-pill-active {
+  background: #16291f;
+  border: 1px solid #234634;
+  color: #6fe39b;
+}
+
+.agent-error {
+  font-size: 12px;
+  color: #ff8a9b;
+  max-width: 200px;
+}
+
+/* ── Participants grid ───────────────────────────────────────────────── */
+
+.participants-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.empty-room {
+  color: #6e7286;
+  font-size: 14px;
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.participant-tile {
+  position: relative;
+  background: #161922;
+  border: 1px solid #262b38;
+  border-radius: 14px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.15s;
+}
+
+.participant-tile.speaking {
+  border-color: #5b8cff;
+  box-shadow: 0 0 0 2px rgba(91, 140, 255, 0.2);
+}
+
+.participant-tile.agent {
+  background: #15191f;
+  border-color: #2a3344;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #262b38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #c7cbe0;
+  flex-shrink: 0;
+}
+
+.participant-tile.agent .avatar {
+  background: #1d3a2c;
+}
+
+.participant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.participant-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4f5f8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.you-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6e7286;
+  background: #1f2330;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.agent-label {
+  font-size: 11px;
+  color: #6fe39b;
+}
+
+.speaking-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 2px;
+}
+
+.speaking-indicator span {
+  width: 3px;
+  height: 10px;
+  background: #5b8cff;
+  border-radius: 2px;
+  animation: speak 0.8s ease-in-out infinite;
+}
+
+.speaking-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.speaking-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes speak {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.2); }
+}
+
+/* ── Footer controls ─────────────────────────────────────────────────── */
+
+.room-controls {
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+  border-top: 1px solid #1f2330;
+  background: #14161e;
+}
+
+.btn-mic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1b2030;
+  border: 1px solid #2a2f3d;
+  color: #e7e9ee;
+  border-radius: 24px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mic.muted {
+  background: #2a1e24;
+  border-color: #3a2530;
+  color: #ff8a9b;
+}
